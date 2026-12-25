@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Aile Takip">
-<title>Aile Takip Paneli v1.22</title>
+<title>Aile Takip Paneli v1.23</title>
 <link rel="manifest" href="manifest.webmanifest?v=1">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=1">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
@@ -326,6 +326,49 @@ dialog.sheet::backdrop { background: rgba(20,12,6,.45); }
 }
 .toast.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ===== iPhone tarzı görünüm: aile halkası · Mehmet Karadeniz, 2026-2027 =====
+   Yalnız görünüm katmanı; yukarıdaki kuralları ezer, işlevlere dokunmaz. */
+:root { --bg:#f7f0ee; --bg2:#ffd9cc; --card:#fff; --card2:#f6f1ef; --line:rgba(60,30,20,.09); --fg:#1d1210; --muted:#75645f; --faint:#a5948f; --accent:#d9442b; --shadow:none; --nav-h:78px; --font-d:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Roboto,"Segoe UI",system-ui,sans-serif; --font-b:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Roboto,"Segoe UI",system-ui,sans-serif; }
+.dark { --bg:#0c0808; --bg2:#3a1610; --card:#1f1918; --card2:#2b2322; --line:rgba(255,230,220,.1); --fg:#fff6f3; --muted:#b3a19c; --faint:#7c6b67; --shadow:none; }
+body, .screen { background:linear-gradient(180deg,var(--bg2) 0,var(--bg) 340px) no-repeat,var(--bg); }
+.top { background:none; border:0; -webkit-backdrop-filter:none; backdrop-filter:none; position:relative; padding:max(18px,calc(env(safe-area-inset-top) + 8px)) 18px 8px; gap:9px; }
+.top .logo { display:none; }
+.top h1 { font-size:27px; font-weight:800; letter-spacing:-.9px; white-space:nowrap; flex-wrap:nowrap; }
+.ver { background:none; border:0; padding:0; font-weight:500; font-size:12px; }
+.sub { font-size:14px; margin-top:2px; }
+.ibtn { background:rgba(255,255,255,.62); border:0; } .dark .ibtn { background:rgba(255,255,255,.12); }
+.card .ibtn { background:var(--card2); }
+.me .av { width:42px; height:42px; }
+main.view { padding:8px 16px calc(var(--nav-h) + 44px + env(safe-area-inset-bottom)); gap:16px; }
+.tab { gap:16px; }
+.card { border:0; border-radius:28px; padding:20px; }
+.card-h h3 { font-size:21px; font-weight:750; letter-spacing:-.5px; }
+.members { gap:4px; justify-content:space-around; }
+.members button { background:none; border:0; box-shadow:none; font-size:13px; padding:4px 0; }
+.members .av { width:62px; height:62px; font-size:34px; background:var(--card); transition:box-shadow .2s; }
+.members button[aria-pressed="true"] { background:none; } .members button[aria-pressed="true"] .av { background:var(--m-soft); box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--m); }
+.week { background:none; border:0; padding:4px 0; } .week button { font-size:12px; } .week button b { width:38px; height:38px; border-radius:50%; display:grid; place-items:center; font-size:18px; }
+.week button[aria-pressed="true"] { background:none; color:var(--m); } .week button[aria-pressed="true"] b { background:var(--m); color:#fff; } .week button[aria-pressed="true"] i, .week button[aria-pressed="true"] i.full { background:var(--m); }
+.dark .week button[aria-pressed="true"] b { color:#1b1110; }
+/* İmza: günün halkası ekranın odağı */
+.hero { background:var(--card); gap:20px; padding:22px; } .ring { width:112px; height:112px; } .ring span { width:80px; height:80px; font-size:25px; letter-spacing:-.8px; } .hero h2 { font-size:26px; font-weight:800; letter-spacing:-.8px; } .hero p { font-size:15px; }
+.slot { text-transform:none; letter-spacing:0; font-size:15px; margin:14px 2px 2px; }
+.items { gap:0; } .check { background:none; border:0; border-radius:0; padding:13px 0; font-size:17px; } .check+.check { border-top:.5px solid var(--line); } .check .nm { font-weight:500; } .check .box { width:28px; height:28px; border-radius:50%; } .check.done { background:none; }
+.btn { border-radius:999px; min-height:50px; font-size:17px; } .addrow .btn { width:50px; padding:0; flex:none; } .wrow .ibtn { width:50px; height:50px; border-radius:50%; }
+.glass { border-radius:8px 8px 16px 16px; } .wbig { font-size:26px; letter-spacing:-.6px; }
+.field { border:0; border-radius:16px; min-height:50px; font-size:17px; } .field:focus { box-shadow:0 0 0 2px var(--accent); } textarea.field { background:var(--card); } .hform { grid-template-columns:116px 1fr; }
+.eyebrow { text-transform:none; letter-spacing:0; font-size:15px; }
+.shop { gap:0; } .shop-item { background:none; border-radius:0; padding:12px 0; font-size:17px; } .shop li+li, .shop-item+.shop-item { border-top:.5px solid var(--line); } .shop-item .x { border-radius:50%; background:var(--card2); }
+.log { border-radius:20px; padding:14px; } .log .temp { font-size:18px; border-radius:14px; }
+nav.bar { left:50%; right:auto; transform:translateX(-50%); bottom:calc(14px + env(safe-area-inset-bottom)); width:min(420px,calc(100% - 28px)); border:0; border-radius:999px; padding:6px; background:rgba(255,255,255,.78); -webkit-backdrop-filter:blur(26px) saturate(1.8); backdrop-filter:blur(26px) saturate(1.8); box-shadow:inset 0 0 0 .5px rgba(255,255,255,.9),0 12px 34px -8px rgba(110,40,25,.42); }
+.dark nav.bar { background:rgba(58,46,44,.78); box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16),0 12px 34px -8px #000; }
+nav.bar button { max-width:none; border-radius:999px; padding:7px 4px; gap:1px; font-size:12px; color:var(--fg); } nav.bar button .pill { height:26px; } nav.bar button[aria-selected="true"] { background:rgba(217,68,43,.13); color:var(--accent); } nav.bar button[aria-selected="true"] .pill { background:none; color:var(--accent); }
+@media (min-width:900px) { nav.bar { top:50%; bottom:auto; left:16px; transform:translateY(-50%); width:88px; border-radius:34px; padding:10px 6px; } nav.bar button { width:100%; border-radius:24px; } #mainApp { padding-left:110px; } }
+dialog.sheet { border-radius:34px 34px 0 0; } .sh h2 { font-size:24px; font-weight:800; } .seg { border-radius:12px; padding:3px; gap:0; } .seg button { border-radius:10px; } .suprow { border-radius:18px; } .mlist button { border-radius:20px; }
+.brand { width:108px; height:108px; border-radius:27px; box-shadow:0 20px 40px -16px rgba(170,50,30,.6); } .screen h1 { font-size:40px; font-weight:800; letter-spacing:-1.4px; } .screen .lead { font-size:17px; } .gbtn { border:0; background:#1d1210; color:#fff; } .dark .gbtn { background:#fff; color:#111; }
+.who button { border:0; border-radius:30px; font-size:19px; } .who .av { width:88px; height:88px; font-size:50px; }
+.toast { border-radius:999px; padding:13px 20px; bottom:calc(var(--nav-h) + 34px + env(safe-area-inset-bottom)); }
+.dark nav.bar button[aria-selected="true"], .dark nav.bar button[aria-selected="true"] .pill { color:#ff9a84; } .dark nav.bar button[aria-selected="true"] { background:rgba(255,122,95,.2); }
 </style>
 </head>
 <body>
@@ -359,7 +402,7 @@ dialog.sheet::backdrop { background: rgba(20,12,6,.45); }
   <header class="top">
     <img class="logo" src="icon-192.png?v=1" alt="">
     <div class="ttl">
-      <h1>Aile Takip <span id="surumEtiket" class="ver">v1.22</span></h1>
+      <h1>Aile Takip <span id="surumEtiket" class="ver">v1.23</span></h1>
       <div class="sub"><span id="syncDot" class="sync"></span><span id="syncText">Bekleniyor</span><span aria-hidden="true">·</span><span id="topDate"></span></div>
     </div>
     <button class="ibtn paylasBtn" type="button"></button>

@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Aile Takip">
-<title>Aile Takip Paneli v1.23.1</title>
+<title>Aile Takip Paneli v1.23.2</title>
 <link rel="manifest" href="manifest.webmanifest?v=1">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=1">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
@@ -402,7 +402,7 @@ dialog.sheet { border-radius:34px 34px 0 0; } .sh h2 { font-size:24px; font-weig
   <header class="top">
     <img class="logo" src="icon-192.png?v=1" alt="">
     <div class="ttl">
-      <h1>Aile Takip <span id="surumEtiket" class="ver">v1.23.1</span></h1>
+      <h1>Aile Takip <span id="surumEtiket" class="ver">v1.23.2</span></h1>
       <div class="sub"><span id="syncDot" class="sync"></span><span id="syncText">Bekleniyor</span><span aria-hidden="true">·</span><span id="topDate"></span></div>
     </div>
     <button class="ibtn paylasBtn" type="button"></button>
@@ -1135,10 +1135,18 @@ $('installBtn').addEventListener('click', async () => {
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 // Gün değişince bugünü göster; sayfaya dönünce hafta kontrolü
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { updateClock(); checkWeekRollover(); render(); } });
+// Yalnız takvim günü değişince bugüne geçer; elle seçilen gün aynı gün içinde korunur
+let sonGun = new Date().toDateString();
+function gunDegistiMi() {
+    const g = new Date().toDateString();
+    if (g === sonGun) return false;
+    sonGun = g; activeIdx = (new Date().getDay() + 6) % 7;
+    return true;
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { updateClock(); gunDegistiMi(); checkWeekRollover(); render(); } });
 
 setInterval(updateClock, 60000); updateClock();
-setInterval(checkWeekRollover, 60000);
+setInterval(() => { if (gunDegistiMi()) render(); checkWeekRollover(); }, 60000);
 startApp();
 </script>
 <script>
